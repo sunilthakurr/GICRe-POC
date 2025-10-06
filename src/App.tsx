@@ -1,7 +1,11 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import BMICalculator from './components/BMICalculator';
+import Home from './components/Home';
+import BMICalculatorPage from './components/pages/BMICalculatorPage';
+import METCalculatorPage from './components/pages/METCalculatorPage';
+import LFTCalculatorPage from './components/pages/LFTCalculatorPage';
 
 import './App.css';
 
@@ -48,11 +52,18 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <div className="App">
-        <BMICalculator />
-      </div>
+      <Router>
+        <div className="App">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/bmi-calculator" element={<BMICalculatorPage />} />
+            <Route path="/met-calculator" element={<METCalculatorPage />} />
+            <Route path="/lft-calculator" element={<LFTCalculatorPage />} />
+          </Routes>
+        </div>
+      </Router>
     </ThemeProvider>
   );
 }
 
-export default App; 
+export default App;

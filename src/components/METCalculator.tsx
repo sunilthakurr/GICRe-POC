@@ -1,8 +1,7 @@
-import React, { useState, useEffect, ChangeEvent } from 'react';
+import React, { useState, ChangeEvent } from 'react';
 import {
   Container,
   TextField,
-  Divider,
   Button,
   Typography,
   Select,
@@ -10,12 +9,9 @@ import {
   FormControl,
   InputLabel,
   Box,
-  Alert,
   SelectChangeEvent,
 } from '@mui/material';
 import { Calculate as CalculateIcon, Assessment as AssessmentIcon } from '@mui/icons-material';
-import { TextFieldProps } from '@mui/material/TextField';
-import { SelectProps } from '@mui/material/Select';
 
 interface FormData {
   ratingNumber: string;
